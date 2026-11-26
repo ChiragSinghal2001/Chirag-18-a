@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <button onclick="showSection('shop')">Shop</button>
+    <button onclick="showSection('cart')">Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="showSection('orders')">Orders</button>
+    <button onclick="showSection('seller')">Seller Panel</button>
+  </nav>
+
+  <section id="shopSection">
+    <h1>Products</h1>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <section id="cartSection" style="display:none;">
+    <h1>Your Cart</h1>
+    <div id="cartItems" class="box"></div>
+    <div id="checkoutBox" class="box">
+      <h2>Payment</h2>
+      <form id="paymentForm">
+        <input type="text" id="customerName" placeholder="Cardholder Name" required>
+        <input type="text" id="cardNumber" placeholder="Card Number" minlength="4" maxlength="16" required>
+        <input type="text" placeholder="MM/YY" required>
+        <input type="text" placeholder="CVV" required>
+        <button type="submit">Pay Now</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="ordersSection" style="display:none;">
+    <h1>Successful Orders</h1>
+    <div id="ordersList"></div>
+  </section>
+
+  <section id="sellerSection" style="display:none;">
+    <h1>Seller Master Panel</h1>
+    <div class="box">
+      <h2 id="sellerHeading">Add Product</h2>
+      <form id="sellerForm">
+        <input type="hidden" id="editId">
+        <input type="text" id="pName" placeholder="Product Name" required>
+        <input type="number" id="pPrice" placeholder="Price" step="0.01" required>
+        <textarea id="pDesc" placeholder="Description" required></textarea>
+        <button type="submit" id="sellerBtn">Add Product</button>
+      </form>
+    </div>
+    <div id="sellerProducts"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

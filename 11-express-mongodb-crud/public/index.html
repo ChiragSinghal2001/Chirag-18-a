@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MongoDB Products CRUD</title>
+</head>
+<body>
+  <h1>Products (MongoDB)</h1>
+  <form id="productForm">
+    <input type="hidden" id="productId">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="number" id="price" placeholder="Price" required>
+    <input type="text" id="description" placeholder="Description" required>
+    <button type="submit" id="submitBtn">Add Product</button>
+  </form>
+  <ul id="list"></ul>
+
+  <script>
+    const list = document.getElementById("list");
+    const form = document.getElementById("productForm");
+    const idInput = document.getElementById("productId");
+    const nameInput = document.getElementById("name");
+    const priceInput = document.getElementById("price");
+    const descInput = document.getElementById("description");
+    const submitBtn = document.getElementById("submitBtn");
+
+    async function loadProducts() {
+      const res = await fetch("/products");
+      const products = await res.json();
+      list.innerHTML = "";
+      products.forEach((p) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${p.name}</strong> - $${p.price} (${p.description}) `;
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => {
+          idInput.value = p._id;
+          nameInput.value = p.name;
+          priceInput.value = p.price;
+          descInput.value = p.description;
+          submitBtn.textContent = "Update Product";
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.onclick = async () => {
+          await fetch("/products/" + p._id, { method: "DELETE" });
+          loadProducts();
+        };
+
+        li.append(editBtn, " ", delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const body = JSON.stringify({
+        name: nameInput.value,
+        price: Number(priceInput.value),
+        description: descInput.value
+      });
+
+      if (idInput.value) {
+        await fetch("/products/" + idInput.value, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body
+        });
+        idInput.value = "";
+        submitBtn.textContent = "Add Product";
+      } else {
+        await fetch("/products", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body
+        });
+      }
+
+      form.reset();
+      loadProducts();
+    };
+
+    loadProducts();
+  </script>
+</body>
+</html>
